@@ -1,5 +1,8 @@
 Welcome to the BobScript wiki!
 
+### Справка
+1. [Циклы](https://github.com/zinoviy23/BobScript/wiki/%D0%A6%D0%B8%D0%BA%D0%BB%D1%8B)
+
 ## ключевые слова
 **if**
 
