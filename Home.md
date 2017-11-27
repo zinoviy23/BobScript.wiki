@@ -16,6 +16,8 @@ Welcome to the BobScript wiki!
 
 **for**
 
+**array**
+
 ## примеры
 
 ### Hello, World!
