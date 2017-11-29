@@ -18,6 +18,14 @@ Welcome to the BobScript wiki!
 
 **array**
 
+**else**
+
+**elif**
+
+**break**
+
+**continue**
+
 ## примеры
 
 ### Hello, World!
