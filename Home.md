@@ -55,3 +55,64 @@ print('Enter the number')
 n = parseInt(readLine())
 print(fac(n))
 ```
+
+### Добавление методов к объекту
+```
+math = 'math object'
+
+// add frac to math
+func math.frac(n)
+    if n == 0
+        return 1
+    else
+        return this.frac(n - 1) * n
+    end
+end
+
+// add gcd to math
+func math.gcd(a, b)
+    if b == 0
+        return a
+    else
+        return this.gcd(b, a % b)
+    end
+end
+
+// add pi to math
+func math.pi()
+    return 3.14159265359
+end
+
+// add circleArea to math
+func math.circleArea(r)
+    return r * r * this.pi()
+end
+
+// add pow to math
+func math.pow(a, b)
+    if b == 0
+        return 1
+    end
+    tmp = this.pow(a, b / 2)
+    tmp = tmp * tmp
+    if b % 2 == 1
+        tmp = tmp * a
+    end
+    return tmp
+end
+
+// add pow2 to math
+func math.pow2(a)
+    f = |item| -> this.pow(2, item)
+    return f(a)
+end
+
+// check
+println(math.frac(5))
+println(math.gcd(10, 15))
+println(math.pi())
+println(math.circleArea(2.0))
+println(math.pow(2, 10))
+println(math.pow2(9))
+println(math)
+```
