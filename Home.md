@@ -116,3 +116,106 @@ println(math.pow(2, 10))
 println(math.pow2(9))
 println(math)
 ```
+
+### Связный список
+```
+class LinkedListNode
+    field next
+    field prev
+    field value
+
+    func new(value)
+        this.value = value
+        this.next = null
+        this.prev = null
+    end
+
+    func setNext(next)
+        this.next = next
+    end
+
+    func setPrev(prev)
+        this.prev = prev
+    end
+
+    func toStr()
+        if this.next == null
+            return this.value.toStr()
+        else
+            return this.value + ', ' + this.next.toStr()
+        end
+    end
+end
+
+class LinkedList
+    field root
+    field last
+
+    func new()
+        this.root = null
+        this.last = null
+    end
+
+    func add(value)
+        if this.root == null
+            this.root = new LinkedListNode(value)
+            this.last = this.root
+        else
+            next = new LinkedListNode(value)
+            this.last.setNext(next)
+            next.setPrev(this.last)
+            this.last = this.last.next
+        end
+    end
+
+    func remove(value)
+        current = this.root
+        while (true)
+            if current == null
+                break
+            end
+
+            if current.value == value
+                current.prev.setNext(current.next)
+                current.next.setPrev(current.prev)
+                break
+            end
+
+            current = current.next
+        end
+    end
+
+    func get(index)
+        current = this.root
+        for (i = 0; i < index; ++i)
+            if current == null
+                return null
+            end
+            current = current.next
+        end
+        if current == null
+            return null
+        else
+            return current.value
+        end
+    end
+
+    func toStr()
+        if this.root == null
+            return '[]'
+        else
+            return '[' + this.root.toStr() + ']'
+        end
+    end
+
+end
+
+// test
+list = new LinkedList()
+print(list)
+for (i = 0; i < 10; ++i)
+    list.add(i)
+end
+list.remove(4)
+print(list + ' ' + list.get(3))
+```
