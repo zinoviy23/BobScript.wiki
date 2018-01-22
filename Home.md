@@ -219,3 +219,35 @@ end
 list.remove(4)
 print(list + ' ' + list.get(3))
 ```
+## Foreach loop, iterator, file reading
+```
+open('file.txt', 'r', |file| -> do
+    print('read file!')
+    for line in file.lines()
+        print(line + ' ' + line.length())
+    end
+end)
+
+class MyIterator
+    field value, step, e
+    field current
+
+    func new(value, step, e)
+        this.value = value
+        this.step = step
+        this.e = e
+        this.current = this.value - this.step
+    end
+
+    func iterator() this
+
+    func next?() this.current + this.step < this.e
+
+    func next()
+        this.current += this.step
+        return this.current
+    end
+end
+
+for i in (new MyIterator(1, 3, 20)) print(i)
+```
